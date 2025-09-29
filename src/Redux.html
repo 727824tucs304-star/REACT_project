@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Item Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .item {
+      margin: 20px;
+      padding: 15px;
+      border: 1px solid black;
+      display: inline-block;
+      width: 200px;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+    .count {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Laptop Counter</h1>
+
+  <div class="item">
+    <h3>HP</h3>
+    <button onclick="decrement('hp')">Decrement</button>
+    <span id="hp" class="count">0</span>
+    <button onclick="increment('hp')">Increment</button>
+  </div>
+
+  <div class="item">
+    <h3>Dell</h3>
+    <button onclick="decrement('dell')">Decrement</button>
+    <span id="dell" class="count">0</span>
+    <button onclick="increment('dell')">Increment</button>
+  </div>
+
+  <div class="item">
+    <h3>Acer</h3>
+    <button onclick="decrement('acer')">Decrement</button>
+    <span id="acer" class="count">0</span>
+    <button onclick="increment('acer')">Increment</button>
+  </div>
+
+  <script>
+    function increment(id) {
+      let count = document.getElementById(id);
+      count.innerText = parseInt(count.innerText) + 1;
+    }
+
+    function decrement(id) {
+      let count = document.getElementById(id);
+      let current = parseInt(count.innerText);
+      if (current > 0) {
+        count.innerText = current - 1;
+      }
+    }
+  </script>
+</body>
+</html>
